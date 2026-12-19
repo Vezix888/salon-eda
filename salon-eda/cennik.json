@@ -1,0 +1,58 @@
+{
+  "genders": {
+    "damskie": { "label": "Damskie", "multiplier": 1.0, "addRange": [0, 0] },
+    "meskie": { "label": "Męskie", "multiplier": 0.78, "addRange": [-10, 0] },
+    "dzieciece": { "label": "Dziecięce", "multiplier": 0.65, "addRange": [-15, 0] }
+  },
+  "lengths": [
+    { "id": "bardzo-krotkie", "label": "Bardzo krótkie", "multiplier": 0.85 },
+    { "id": "krotkie", "label": "Krótkie", "multiplier": 1.0 },
+    { "id": "srednie", "label": "Średnie", "multiplier": 1.2 },
+    { "id": "dlugie", "label": "Długie", "multiplier": 1.45 },
+    { "id": "za-barki", "label": "Za barki", "multiplier": 1.75 }
+  ],
+  "hairTypes": [
+    { "id": "normalne", "label": "Normalne", "multiplier": 1.0, "addRange": [0, 0] },
+    { "id": "cienkie", "label": "Cienkie / delikatne", "multiplier": 0.95, "addRange": [0, 10] },
+    { "id": "geste", "label": "Gęste", "multiplier": 1.15, "addRange": [20, 45] },
+    { "id": "krecone", "label": "Kręcone", "multiplier": 1.1, "addRange": [15, 35] },
+    { "id": "falowane", "label": "Falowane", "multiplier": 1.05, "addRange": [10, 25] },
+    { "id": "suche", "label": "Suche / łamliwe", "multiplier": 1.08, "addRange": [15, 30] },
+    { "id": "farbowane", "label": "Farbowane", "multiplier": 1.1, "addRange": [15, 35] },
+    { "id": "po-rozjasnianiu", "label": "Po rozjaśnianiu", "multiplier": 1.2, "addRange": [25, 55] }
+  ],
+  "departments": [
+    {
+      "id": "fryzjerstwo",
+      "label": "Fryzjerstwo",
+      "usesHairOptions": true,
+      "services": [
+        { "id": "ciecie", "name": "Cięcie / strzyżenie", "min": 65, "max": 95, "scaleByLength": true, "scaleByGender": true },
+        { "id": "malowanie", "name": "Malowanie / koloryzacja", "min": 160, "max": 240, "scaleByLength": true, "scaleByGender": true },
+        { "id": "trwala", "name": "Trwała ondulacja", "min": 150, "max": 220, "scaleByLength": true, "scaleByGender": true },
+        { "id": "balejaz", "name": "Balejaż / refleksy", "min": 220, "max": 340, "scaleByLength": true, "scaleByGender": true },
+        { "id": "modelowanie", "name": "Modelowanie / suszenie", "min": 55, "max": 85, "scaleByLength": true, "scaleByGender": true },
+        { "id": "regeneracja", "name": "Maska / ampułka SPA", "min": 45, "max": 75, "scaleByLength": true, "scaleByGender": false }
+      ]
+    },
+    {
+      "id": "manicure",
+      "label": "Manicure",
+      "usesHairOptions": false,
+      "services": [
+        { "id": "klasyczny", "name": "Manicure klasyczny", "min": 70, "max": 95, "scaleByLength": false, "scaleByGender": false },
+        { "id": "hybryda", "name": "Manicure hybrydowy", "min": 115, "max": 145, "scaleByLength": false, "scaleByGender": false },
+        { "id": "zel", "name": "Uzupełnienie żelowe", "min": 155, "max": 195, "scaleByLength": false, "scaleByGender": false }
+      ]
+    },
+    {
+      "id": "solarium-spa",
+      "label": "Solarium / Spa",
+      "usesHairOptions": false,
+      "services": [
+        { "id": "solarium-10", "name": "Solarium (10 min)", "min": 25, "max": 35, "scaleByLength": false, "scaleByGender": false },
+        { "id": "spa-glowa", "name": "Masaż skóry głowy i SPA", "min": 65, "max": 95, "scaleByLength": false, "scaleByGender": false }
+      ]
+    }
+  ]
+}
