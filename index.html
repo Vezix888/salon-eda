@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="pl" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Salon Fryzjerski Eda / Solarium</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <a href="#start" class="brand">
+          <span class="brand__name">Salon Fryzjerski Eda / Solarium</span>
+          <span class="brand__meta"
+            >4,8 ★ (40) · Fryzjer · Spa · Manicure · Solarium</span
+          >
+        </a>
+
+        <nav class="nav">
+          <a href="#kreator">Kreator cen</a>
+          <a href="#galeria">Galeria</a>
+          <a href="#opinie">Opinie</a>
+          <a href="#kontakt">Kontakt</a>
+        </nav>
+
+        <button
+          id="themeToggle"
+          class="theme-btn"
+          type="button"
+          aria-label="Przełącz motyw"
+        >
+          Motyw: Jasny
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section id="start" class="hero">
+        <div class="container hero__grid">
+          <div>
+            <p class="badge">Przykładowe demo · Dane kontaktowe losowe</p>
+            <h1>Fryzjerstwo, koloryzacja, pielęgnacja i solarium</h1>
+            <p class="lead">
+              Sprawdź orientacyjną wycenę przed telefonem — wybierz płeć,
+              długość i rodzaj włosów oraz zaznacz jedną lub kilka usług naraz.
+            </p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="#kreator">Otwórz kreator cen</a>
+              <a class="btn btn--ghost" href="tel:+48600123456"
+                >Zadzwoń: 600 123 456</a
+              >
+            </div>
+          </div>
+
+          <aside class="info-card">
+            <h2>Szybkie info</h2>
+            <ul>
+              <li><strong>Adres:</strong> ul. Przykładowa 14, 20-001 Lublin</li>
+              <li><strong>Telefon:</strong> 600 123 456 (losowy)</li>
+              <li class="info-card__hours">
+                <strong>Godziny otwarcia:</strong>
+                <dl class="opening-hours">
+                  <div>
+                    <dt>Poniedziałek</dt>
+                    <dd>Zamknięte</dd>
+                  </div>
+                  <div>
+                    <dt>Wtorek</dt>
+                    <dd>11:00–19:00</dd>
+                  </div>
+                  <div>
+                    <dt>Środa</dt>
+                    <dd>10:00–18:00</dd>
+                  </div>
+                  <div>
+                    <dt>Czwartek</dt>
+                    <dd>10:00–18:00</dd>
+                  </div>
+                  <div>
+                    <dt>Piątek</dt>
+                    <dd>10:00–18:00</dd>
+                  </div>
+                  <div>
+                    <dt>Sobota</dt>
+                    <dd>09:00–14:00</dd>
+                  </div>
+                  <div>
+                    <dt>Niedziela</dt>
+                    <dd>Zamknięte</dd>
+                  </div>
+                </dl>
+              </li>
+              <li><strong>Rezerwacje:</strong> telefonicznie</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section id="kreator" class="section">
+        <div class="container">
+          <div class="section__head">
+            <h2>Kreator orientacyjnej ceny</h2>
+            <p>
+              Wybierz dział, opcje włosów i zaznacz kilka usług naraz (kliknij
+              ponownie, aby odznaczyć).
+            </p>
+          </div>
+
+          <div class="creator">
+            <div class="creator__steps">
+              <div class="step-box">
+                <h3>1. Dział</h3>
+                <div id="deptButtons" class="chip-grid"></div>
+              </div>
+
+              <div id="hairOptions" class="step-box">
+                <h3>2. Płeć, długość i rodzaj włosów</h3>
+                <div class="sub-group">
+                  <span class="sub-label">Płeć</span>
+                  <div
+                    class="gender-switch"
+                    role="group"
+                    aria-label="Wybór płci"
+                  >
+                    <button
+                      type="button"
+                      class="gender-switch__btn is-active"
+                      data-gender="damskie"
+                    >
+                      Damskie
+                    </button>
+                    <button
+                      type="button"
+                      class="gender-switch__btn"
+                      data-gender="meskie"
+                    >
+                      Męskie
+                    </button>
+                    <button
+                      type="button"
+                      class="gender-switch__btn"
+                      data-gender="dzieciece"
+                    >
+                      Dziecięce
+                    </button>
+                  </div>
+                </div>
+                <div class="sub-group">
+                  <span class="sub-label">Długość</span>
+                  <div id="lengthButtons" class="chip-grid"></div>
+                </div>
+                <div class="sub-group">
+                  <span class="sub-label">Rodzaj włosów</span>
+                  <div id="hairTypeButtons" class="chip-grid"></div>
+                </div>
+              </div>
+
+              <div class="step-box">
+                <div class="step-head">
+                  <h3>3. Usługi (wiele naraz, kliknij aby odznaczyć)</h3>
+                  <button
+                    id="toggleAllServices"
+                    class="btn btn--small"
+                    type="button"
+                  >
+                    Zaznacz wszystko
+                  </button>
+                </div>
+                <div id="servicesList" class="services-grid"></div>
+              </div>
+            </div>
+
+            <aside class="summary">
+              <h3>Podsumowanie wyceny</h3>
+              <div id="selectedSummary" class="summary__list"></div>
+              <div class="summary__total">
+                <span>Szacunkowo</span>
+                <strong id="priceRange">0 zł</strong>
+              </div>
+              <p id="sourceNote" class="summary__note"></p>
+              <p class="summary__note">
+                Wycena jest orientacyjna. Ostateczną cenę potwierdza
+                fryzjer/stylista po ocenie długości, gęstości i stanu włosów na
+                miejscu.
+              </p>
+              <div class="summary__actions">
+                <button id="copyQuote" class="btn btn--primary" type="button">
+                  Kopiuj wycenę
+                </button>
+                <a class="btn btn--ghost" href="tel:+48600123456">Zadzwoń</a>
+              </div>
+              <p id="copyStatus" class="copy-status" role="status"></p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section id="galeria" class="section section--alt">
+        <div class="container">
+          <div class="section__head">
+            <h2>Salon i realizacje</h2>
+            <div
+              class="gallery-switch"
+              role="group"
+              aria-label="Wybór zdjęć galerii"
+            >
+              <button
+                type="button"
+                class="gallery-switch__btn is-active"
+                data-gallery="salon"
+                aria-pressed="true"
+              >
+                Salon
+              </button>
+              <button
+                type="button"
+                class="gallery-switch__btn"
+                data-gallery="realizacje"
+                aria-pressed="false"
+              >
+                Realizacje
+              </button>
+            </div>
+          </div>
+          <div class="gallery">
+            <div class="gallery__item">
+              <img
+                class="gallery__image"
+                src="salon1.jpg"
+                alt="Salon fryzjerski - zdjęcie 1"
+              />
+            </div>
+            <div class="gallery__item">
+              <img
+                class="gallery__image"
+                src="salon2.jpg"
+                alt="Salon fryzjerski - zdjęcie 2"
+              />
+            </div>
+            <div class="gallery__item">
+              <img
+                class="gallery__image"
+                src="salon3.jpg"
+                alt="Salon fryzjerski - zdjęcie 3"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="opinie" class="section">
+        <div class="container">
+          <div class="section__head">
+            <h2>Opinie klientów (4,8 ★)</h2>
+          </div>
+          <div class="reviews">
+            <article class="review">
+              <strong>Ewelina S.</strong>
+              <p>
+                Pełen profesjonalizm na najwyższym poziomie. Włosy po
+                rozjaśnianiu w świetnej kondycji.
+              </p>
+            </article>
+            <article class="review">
+              <strong>Anna O.</strong>
+              <p>
+                Cięcie włosów wykonane dokładnie zgodnie z oczekiwaniami, bardzo
+                miła obsługa.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="kontakt" class="section section--alt">
+        <div class="container contact-box">
+          <div>
+            <h2>Kontakt i dojazd</h2>
+            <p>
+              ul. Przykładowa 14, 20-001 Lublin (losowy adres do celów
+              pokazowych)
+            </p>
+            <p>Telefon: <a href="tel:+48600123456">+48 600 123 456</a></p>
+          </div>
+          <a class="btn btn--primary" href="tel:+48600123456"
+            >Umów wizytę telefonicznie</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
