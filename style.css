@@ -446,3 +446,8 @@ h1 {
     position: static;
   }
 }
+
+:root[data-theme="dark"] .contact-box a,
+:root[data-theme="dark"] .footer a {
+  color: #ffffff;
+}
